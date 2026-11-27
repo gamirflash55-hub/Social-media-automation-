@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Social Media Automation</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101321;color:white;font-family:Arial,sans-serif;padding:20px}
+
+.container{max-width:650px;margin:auto}
+
+h1{color:#8b9cff}
+
+.card{background:#1c2235;padding:20px;border-radius:15px;margin:18px 0}
+
+label{display:block;margin:14px 0 7px}
+
+input,textarea{width:100%;padding:13px;border-radius:8px;border:1px solid #414b65;background:#111827;color:white}
+
+textarea{min-height:90px}
+
+.platforms{display:flex;gap:15px;flex-wrap:wrap}
+
+.platforms label{display:flex;align-items:center;gap:6px}
+
+.platforms input{width:auto}
+
+button{padding:14px;border:0;border-radius:9px;background:#6578ff;color:white;font-weight:bold;width:100%;margin-top:15px}
+
+#preview{width:100%;max-height:250px;margin-top:15px}
+
+.status{color:#aeb9d6;font-size:13px}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Social Media Automation</h1>
+
+<p class="status">One Video. Three Platforms. One Dashboard.</p>
+
+<div class="card">
+
+<h2>Upload Your Video</h2>
+
+<input type="file" id="video" accept="video/*">
+
+<video id="preview" controls hidden></video>
+
+</div>
+
+<div class="card">
+
+<h2>Select Platforms</h2>
+
+<div class="platforms">
+
+<label><input type="checkbox" checked> YouTube</label>
+
+<label><input type="checkbox" checked> Instagram</label>
+
+<label><input type="checkbox" checked> TikTok</label>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Video Details</h2>
+
+<label>Video Title</label>
+
+<input id="title" placeholder="Enter video title">
+
+<label>Description</label>
+
+<textarea id="description" placeholder="Enter video description"></textarea>
+
+<label>Hashtags</label>
+
+<input id="tags" placeholder="#video #shorts #trending">
+
+<button onclick="generate()">Prepare Post</button>
+
+<p id="status" class="status"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Publishing Status</h2>
+
+<p id="result">Your accounts are not connected yet.</p>
+
+<p class="status">Connect official platform accounts before publishing.</p>
+
+</div>
+
+</div>
+
+<script>
+
+const video=document.getElementById('video');
+
+video.onchange=()=>{
+
+ const file=video.files[0];
+
+ if(file){
+
+ const p=document.getElementById('preview');
+
+ p.src=URL.createObjectURL(file);
+
+ p.hidden=false;
+
+ }
+
+};
+
+function generate(){
+
+ const title=document.getElementById('title').value.trim();
+
+ const description=document.getElementById('description').value.trim();
+
+ const tags=document.getElementById('tags').value.trim();
+
+ if(!video.files.length){
+
+ document.getElementById('status').textContent="Please select a video first.";
+
+ return;
+
+ }
+
+ if(!title){
+
+ document.getElementById('status').textContent="Please enter a title.";
+
+ return;
+
+ }
+
+ document.getElementById('status').textContent=
+
+ "Post details prepared! Connect your accounts to publish.";
+
+ document.getElementById('result').textContent=
+
+ "Title: "+title+" | Description: "+description+" | Hashtags: "+tags;
+
+}
+
+</script>
+
+</body>
+
+</html>
